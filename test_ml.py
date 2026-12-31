@@ -89,7 +89,7 @@ def test_2_performance_on_categorical_slice(test_data, cat_features):
 
 
 def test_3_api():
-    """ Test the API inference endpoint, or that the full pipeline works! """
+    """ Test the API inference endpoint. """
     
     r = requests.get("http://127.0.0.1:8000", timeout=1000)
 
