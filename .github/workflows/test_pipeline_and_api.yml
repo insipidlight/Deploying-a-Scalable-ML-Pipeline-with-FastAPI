@@ -2,6 +2,8 @@ name: Python CI
 on:
   push:
     branches: [ "main" ]
+    paths-ignore:
+         - '*.md'
 
 permissions:
   contents: read
@@ -25,7 +27,7 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        python -m pip install -r backend/requirements.txt
+        python -m pip install -r requirements.txt
         pip install flake8 pytest
         
     - name: Lint with flake8
@@ -35,12 +37,13 @@ jobs:
         # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
         flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
         
-    - name: Run pytest (API)
-      env:
-        FASTAPI_APP: "app.main:app"
+    - name: Start API
       run: |
-        cd backend
-        
-    - name: Pytest
+        uvicorn main:app --host 127.0.0.1 --port 8000  &
+        API_PID=$!
+
+    - name: Run tests 
       run: |
         pytest test_ml.py -v
+
+        kill $API_PID
