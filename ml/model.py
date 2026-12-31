@@ -21,8 +21,8 @@ def train_model(X_train, y_train):
         Trained machine learning model.
     """
 
-    k = 5
-    skf = StratifiedKFold(n_splits=k, shuffle=True, random_state=0)
+    # k = 5
+    # skf = StratifiedKFold(n_splits=k, shuffle=True, random_state=0)
 
     grid_search = True
     if grid_search:
@@ -37,7 +37,7 @@ def train_model(X_train, y_train):
                 n_jobs=-1,
                 param_grid=param_grid,
                 scoring="f1",
-                cv=skf,
+                # cv=skf,
                 return_train_score=True
             )
 
