@@ -156,7 +156,7 @@ def performance_on_categorical_slice(
         categorical_features=categorical_features,
         label=label,
         training=False if (encoder and lb) else True,
-        encoder=False if (encoder and lb) else True,
+        encoder=encoder,
         lb=lb,
     )
     preds = model.predict(X_slice)
