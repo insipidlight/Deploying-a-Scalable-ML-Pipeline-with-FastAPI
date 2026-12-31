@@ -2,15 +2,17 @@ import os
 from pathlib import Path
 
 import pandas as pd
-from fastapi import FastAPI
+
 from pydantic import BaseModel, Field, PydanticDeprecatedSince20
+import warnings
+warnings.filterwarnings("ignore", category=PydanticDeprecatedSince20) 
+
+from fastapi import FastAPI
 
 from ml.data import apply_label, process_data
 from ml.model import inference, load_model
 
 # because my CLI is filled with dep. warnings for that `..., example=` below
-import warnings
-warnings.filterwarnings("ignore", category=PydanticDeprecatedSince20) 
 
 # DO NOT MODIFY
 class Data(BaseModel):
@@ -31,6 +33,7 @@ class Data(BaseModel):
     hours_per_week: int = Field(..., example=40, alias="hours-per-week")
     native_country: str = Field(..., example="United-States", alias="native-country")
 
+
 # load saved model and encoder
 project_path = Path(
     os.environ.get(
@@ -41,6 +44,7 @@ project_path = Path(
 model_path = os.path.join(project_path, "model", "model.pkl")
 encoder_path = os.path.join(project_path, "model", "encoder.pkl")
 
+
 path = 'model/encoder.pkl'
 encoder = load_model(path)
 
@@ -49,15 +53,16 @@ model = load_model(path)
 
 app = FastAPI()
 
-# welcome message
+
 @app.get("/")
 async def get_root():
-    """ Say hello!"""
+    """ welcome message """
     return "hello!"
 
-# model inference on /data endpoint
+
 @app.post("/data/")
 async def post_inference(data: Data):
+    """ model inference on /data/ endpoint """
     # DO NOT MODIFY: turn the Pydantic model into a dict.
     data_dict = data.dict()
     # DO NOT MODIFY: clean up the dict to turn it into a Pandas DataFrame.

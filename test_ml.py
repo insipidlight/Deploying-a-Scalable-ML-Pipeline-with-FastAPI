@@ -91,7 +91,7 @@ def test_2_performance_on_categorical_slice(test_data, cat_features):
 def test_3_api():
     """ Test the API inference endpoint, or that the full pipeline works! """
     
-    r = requests.get("http://127.0.0.1:8000")
+    r = requests.get("http://127.0.0.1:8000", timeout=1000)
 
     print(r.status_code)
     print(r.json())
@@ -113,7 +113,7 @@ def test_3_api():
         "native-country": "United-States",
     }
 
-    r = requests.post("http://127.0.0.1:8000/data", json=data)
+    r = requests.post("http://127.0.0.1:8000/data", json=data, timeout=2000)
 
     print(r.status_code)
     print(r.json())

@@ -1,10 +1,8 @@
 import pickle
+from sklearn.model_selection import GridSearchCV, StratifiedKFold
+from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import fbeta_score, precision_score, recall_score
 from ml.data import process_data
-from sklearn.preprocessing import OneHotEncoder, LabelBinarizer
-from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
-from sklearn.model_selection import GridSearchCV, RandomizedSearchCV, StratifiedKFold
-from sklearn.metrics import brier_score_loss
 
 
 def train_model(X_train, y_train):
@@ -49,7 +47,7 @@ def train_model(X_train, y_train):
         print(f"Best parameters: {search.best_params_}")
 
         return search.best_estimator_
-    
+
     else:
         model = HistGradientBoostingClassifier(random_state=0)
         model.fit(X_train, y_train)
