@@ -1,5 +1,6 @@
 import os
 import pandas as pd
+from pathlib import Path
 from sklearn.model_selection import train_test_split
 
 from ml.data import process_data
@@ -13,9 +14,12 @@ from ml.model import (
 )
 
 # Load CSV
-project_path = os.path.expanduser(
-    '~/Documents/WGU/d501_ML-devops/Deploying-a-Scalable-ML-Pipeline-with-FastAPI'
-)
+project_path = Path(
+    os.environ.get(
+        "PROJECT_PATH",
+        '~/Documents/WGU/d501_ML-devops/Deploying-a-Scalable-ML-Pipeline-with-FastAPI'
+    )
+).expanduser()
 data_path = os.path.join(project_path, 'data', 'census.csv')
 print(data_path)
 data = pd.read_csv(data_path)

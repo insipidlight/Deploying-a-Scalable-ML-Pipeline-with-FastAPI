@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 
 import pandas as pd
 from fastapi import FastAPI
@@ -31,9 +32,12 @@ class Data(BaseModel):
     native_country: str = Field(..., example="United-States", alias="native-country")
 
 # load saved model and encoder
-project_path = os.path.expanduser(
-    '~/Documents/WGU/d501_ML-devops/Deploying-a-Scalable-ML-Pipeline-with-FastAPI'
-)
+project_path = Path(
+    os.environ.get(
+        "PROJECT_PATH",
+        '~/Documents/WGU/d501_ML-devops/Deploying-a-Scalable-ML-Pipeline-with-FastAPI'
+    )
+).expanduser()
 model_path = os.path.join(project_path, "model", "model.pkl")
 encoder_path = os.path.join(project_path, "model", "encoder.pkl")
 
