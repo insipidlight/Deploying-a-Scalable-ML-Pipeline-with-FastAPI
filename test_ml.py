@@ -1,6 +1,7 @@
 import pandas as pd
 import pytest
 import requests
+import warnings
 from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import MinMaxScaler
@@ -89,31 +90,42 @@ def test_2_performance_on_categorical_slice(test_data, cat_features):
 
 
 def test_3_api():
-    """ Test the API inference endpoint. """
-    
-    r = requests.get("http://127.0.0.1:8000", timeout=1000)
+    """ 
+        If the API interface endpoint is running,
+        tests inference matches an expected result
+     """
 
-    print(r.status_code)
-    print(r.json())
+    r = None
 
-    data = {
-        "age": 40,
-        "workclass": "Local-gov",
-        "fnlgt": 254874,
-        "education": "Doctorate",
-        "education-num": 16,
-        "marital-status": "Never-married",
-        "occupation": "Prof-specialty",
-        "relationship": "Unmarried",
-        "race": "Other",
-        "sex": "Female",
-        "capital-gain": 7298,
-        "capital-loss": 0,
-        "hours-per-week": 32,
-        "native-country": "United-States",
-    }
+    try:
+        r = requests.get("http://127.0.0.1:8000", timeout=1000)
 
-    r = requests.post("http://127.0.0.1:8000/data", json=data, timeout=2000)
+        print(r.status_code)
+        print(r.json())
 
-    print(r.status_code)
-    print(r.json())
+        data = {
+            "age": 40,
+            "workclass": "Local-gov",
+            "fnlgt": 254874,
+            "education": "Doctorate",
+            "education-num": 16,
+            "marital-status": "Married-civ-spouse",
+            "occupation": "Prof-specialty",
+            "relationship": "Wife",
+            "race": "Other",
+            "sex": "Female",
+            "capital-gain": 8000,
+            "capital-loss": 0,
+            "hours-per-week": 40,
+            "native-country": "United-States",
+        }
+
+        r = requests.post("http://127.0.0.1:8000/data", json=data, timeout=2000)
+
+        print(r.status_code)
+        response = r.json()
+        print(response)
+        assert str(response) == "{'result': '>50K'}", f"Expected '>50K', got {str(response)}"
+
+    except requests.exceptions.ConnectionError:
+        warnings.warn(UserWarning("API is not running, start it to test"))
