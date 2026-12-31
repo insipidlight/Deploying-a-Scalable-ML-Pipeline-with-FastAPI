@@ -18,7 +18,7 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
-    
+
     - name: Set up Python ${{ matrix.python-version }}
       uses: actions/setup-python@v7
       with:
@@ -54,5 +54,3 @@ jobs:
         PROJECT_PATH: ${{ github.workspace }}
       run: |
         pytest test_ml.py -v
-
-        kill $API_PID
