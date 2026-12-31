@@ -1,5 +1,6 @@
 import pandas as pd
 import pytest
+import requests
 from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import MinMaxScaler
@@ -39,17 +40,6 @@ def test_data():
 def cat_features():
     """ Get list of categorical features. """
     return ['species']
-
-
-# @pytest.fixture
-# def dataset():
-#     """ Load the dataset. """
-#     project_path = os.path.expanduser("~/Documents/WGU/d501_ML-devops/Deploying-a-Scalable-ML-Pipeline-with-FastAPI")
-#     data_path = os.path.join(project_path, "data", "census.csv")
-#     print(data_path)
-#     data = pd.read_csv(data_path)
-#     return data
-
 
 
 def test_1_process_data(test_data, cat_features):
@@ -98,12 +88,32 @@ def test_2_performance_on_categorical_slice(test_data, cat_features):
     assert len(metrics) == 3, f"Expected 3 metrics, got {(metrics)}"
 
 
-# def test_three():
-#     """
-#     # add description for the third test
-#     """
-#     for cat_feat in data["categorical_feat"].unique():
-#         avg_value = data[data["categorical_feat"] == cat_feat]["numeric_feat"].mean()
-#         assert (
-#             2.5 > avg_value > 1.5
-#         ), f"For {cat_feat}, average of {avg_value} not between 2.5 and 3.5."
+def test_3_api():
+    """ Test the API inference endpoint, or that the full pipeline works! """
+    
+    r = requests.get("http://127.0.0.1:8000")
+
+    print(r.status_code)
+    print(r.json())
+
+    data = {
+        "age": 40,
+        "workclass": "Local-gov",
+        "fnlgt": 254874,
+        "education": "Doctorate",
+        "education-num": 16,
+        "marital-status": "Never-married",
+        "occupation": "Prof-specialty",
+        "relationship": "Unmarried",
+        "race": "Other",
+        "sex": "Female",
+        "capital-gain": 7298,
+        "capital-loss": 0,
+        "hours-per-week": 32,
+        "native-country": "United-States",
+    }
+
+    r = requests.post("http://127.0.0.1:8000/data", json=data)
+
+    print(r.status_code)
+    print(r.json())

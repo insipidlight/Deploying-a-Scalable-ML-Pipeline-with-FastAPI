@@ -13,8 +13,10 @@ from ml.model import (
 )
 
 # Load CSV
-project_path = os.path.expanduser("~/Documents/WGU/d501_ML-devops/Deploying-a-Scalable-ML-Pipeline-with-FastAPI")
-data_path = os.path.join(project_path, "data", "census.csv")
+project_path = os.path.expanduser(
+    '~/Documents/WGU/d501_ML-devops/Deploying-a-Scalable-ML-Pipeline-with-FastAPI'
+)
+data_path = os.path.join(project_path, 'data', 'census.csv')
 print(data_path)
 data = pd.read_csv(data_path)
 
@@ -66,9 +68,7 @@ encoder_path = os.path.join(project_path, "model", "encoder.pkl")
 save_model(encoder, encoder_path)
 
 # load the model
-model = load_model(
-    model_path
-) 
+model = load_model(model_path) 
 
 preds = inference(model, X_test)
 
