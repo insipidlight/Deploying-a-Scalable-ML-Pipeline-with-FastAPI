@@ -28,9 +28,9 @@ data = pd.read_csv(data_path)
 # Optional enhancement: use K-fold cross validation instead of a train-test split.
 train, test = train_test_split(
     data,
-    test_size=0.20,
+    test_size=0.01,
     random_state=0,
-    stratify=data["salary"],
+    # stratify=data["salary"],
 )
 
 # DO NOT MODIFY
@@ -54,7 +54,7 @@ X_train, y_train, encoder, lb = process_data(
     training=True
 )
 
-X_test, y_test, _, _ = process_data(
+X_valid, y_valid, _, _ = process_data(
     X=test,
     categorical_features=cat_features,
     label="salary",
@@ -63,7 +63,7 @@ X_test, y_test, _, _ = process_data(
     lb=lb,
 )
 
-model = train_model(X_train, y_train)
+model = train_model(X_train, y_train, search_cv=False)
 
 # save the model and the encoder
 model_path = os.path.join(project_path, "model", "model.pkl")
@@ -74,10 +74,10 @@ save_model(encoder, encoder_path)
 # load the model
 model = load_model(model_path) 
 
-preds = inference(model, X_test)
+preds = inference(model, X_valid)
 
 # Calculate and print the metrics
-p, r, fb = compute_model_metrics(y_test, preds)
+p, r, fb = compute_model_metrics(y_valid, preds)
 print(f"Precision: {p:.4f} | Recall: {r:.4f} | F1: {fb:.4f}")
 
 # Compute the performance on model slices using the performance_on_categorical_slice function

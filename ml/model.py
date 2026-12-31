@@ -1,11 +1,12 @@
 import pickle
-from sklearn.model_selection import GridSearchCV, StratifiedKFold
+import numpy as np
+from sklearn.model_selection import RandomizedSearchCV, GridSearchCV, StratifiedKFold
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import fbeta_score, precision_score, recall_score
 from ml.data import process_data
 
 
-def train_model(X_train, y_train):
+def train_model(X_train, y_train, search_cv=False):
     """
     Trains a machine learning model and returns it.
 
@@ -15,43 +16,73 @@ def train_model(X_train, y_train):
         Training data.
     y_train : np.array
         Labels.
+    search_cv : boolean
+        If to run a CV search or not (intensive)
     Returns
     -------
     model
         Trained machine learning model.
     """
 
-    # k = 5
-    # skf = StratifiedKFold(n_splits=k, shuffle=True, random_state=0)
-
-    grid_search = True
-    if grid_search:
-        # via https://scikit-learn.org/stable/auto_examples/ensemble/plot_forest_hist_grad_boosting_comparison.html
+    if search_cv:
         param_grid = {
-            'max_iter': [75, 100, 125],
-            'max_leaf_nodes': [15, 30, 45]
+            # "loss":["deviance"],
+            # "learning_rate": [0.01, 0.025, 0.05, 0.075, 0.1, 0.15, 0.2],
+            # "min_samples_split": np.linspace(0.1, 0.5, 12),
+            "min_samples_leaf": range(60, 80, 5),
+            "max_leaf_nodes": [27, 30, 35, 42],
+            # "max_depth": [5, 8],
+            # "max_features": [0.3, 0.5, 0.7, 1.0],
+            "max_iter": [100, 105, 110],
+            # "max_bins": [200, 210, 220],
+            "l2_regularization": [0.0, 0.1, 1.0],
+            # "learning_rate": [0.13, 0.15, 0.17],
         }
 
+        model = HistGradientBoostingClassifier(
+            learning_rate=0.15,
+            # max_features=0.5,
+            random_state=0
+        )
+
+        # search = RandomizedSearchCV(
+        #     estimator=model,
+        #     param_distributions=param_grid,
+        #     n_iter=4,
+        #     cv=10,
+        #     scoring='f1',  # e.g. "accuracy", "roc_auc"
+        #     n_jobs=-1,
+        #     # random_state=0,
+        #     refit=True,
+        #     verbose=3,
+        # ).fit(X_train, y_train)
+
         search = GridSearchCV(
-                HistGradientBoostingClassifier(random_state=0),
+                model,
                 n_jobs=-1,
                 param_grid=param_grid,
-                scoring="f1",
-                # cv=skf,
-                return_train_score=True
-            )
+                # verbose=3,
+                scoring='f1',
+                cv=StratifiedKFold(n_splits=10),
+                # return_train_score=True
+            ).fit(X_train, y_train)
 
-        search.fit(X_train, y_train)
-
-        print(f"Best score: {search.best_score_:.3f}")
+        print(f"Best CV f1: {search.best_score_:.3f}")
         print(f"Best parameters: {search.best_params_}")
 
         return search.best_estimator_
-
     else:
-        model = HistGradientBoostingClassifier(random_state=0)
-        model.fit(X_train, y_train)
+        model = HistGradientBoostingClassifier(
+            max_features=0.5,
+            min_samples_leaf=70,
+            max_leaf_nodes=31,
+            max_iter=100,
+            learning_rate=0.1,
+            l2_regularization=0.1,
+            random_state=0,
+        ).fit(X_train, y_train)
         return model
+
 
 def compute_model_metrics(y, preds):
     """
