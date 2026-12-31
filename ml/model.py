@@ -149,21 +149,14 @@ def performance_on_categorical_slice(
     fbeta : float
 
     """
-    # for cls in data[column_name].unique():
-    #     df_temp = data[data[column_name] == cls]
-    #     mean = df_temp[slice_value].mean()
-    #     stddev = df_temp[slice_value].std()
-    #     print(f"Class: {cls}")
-    #     print(f"{slice_value} mean: {mean:.4f}")
-    #     print(f"{slice_value} stddev: {stddev:.4f}")
-    # print()
     df_temp = data[data[column_name] == slice_value]
+
     X_slice, y_slice, _, _ = process_data(
         X=df_temp,
         categorical_features=categorical_features,
         label=label,
-        training=False,
-        encoder=encoder,
+        training=False if (encoder and lb) else True,
+        encoder=False if (encoder and lb) else True,
         lb=lb,
     )
     preds = model.predict(X_slice)
