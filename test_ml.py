@@ -134,7 +134,7 @@ def test_3_api():
             "native-country": "United-States",
         }
 
-        r = requests.post("http://127.0.0.1:8000/data", json=data, timeout=2000)
+        r = requests.post("http://127.0.0.1:8000/data/", json=data, timeout=2000)
 
         print(r.status_code)
         response = r.json()
