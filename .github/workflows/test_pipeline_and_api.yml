@@ -45,6 +45,8 @@ jobs:
         python train_model.py
 
     - name: Start API
+      env:
+        PROJECT_PATH: ${{ github.workspace }}
       run: |
         uvicorn main:app --host 127.0.0.1 --port 8000  &
         API_PID=$!
