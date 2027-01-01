@@ -1,18 +1,16 @@
 import os
+import warnings
 from pathlib import Path
 
 import pandas as pd
-
-from pydantic import BaseModel, Field, PydanticDeprecatedSince20
-import warnings
-warnings.filterwarnings("ignore", category=PydanticDeprecatedSince20) 
-
 from fastapi import FastAPI
+from pydantic import BaseModel, Field, PydanticDeprecatedSince20
 
 from ml.data import apply_label, process_data
 from ml.model import inference, load_model
 
 # because my CLI is filled with dep. warnings for that `..., example=` below
+warnings.filterwarnings("ignore", category=PydanticDeprecatedSince20)
 
 # DO NOT MODIFY
 class Data(BaseModel):
@@ -46,10 +44,10 @@ encoder_path = os.path.join(project_path, "model", "encoder.pkl")
 
 
 path = 'model/encoder.pkl'
-encoder = load_model(path)
+encoder = load_model(encoder_path)
 
 path = 'model/model.pkl'
-model = load_model(path)
+model = load_model(model_path)
 
 app = FastAPI()
 
@@ -90,5 +88,5 @@ async def post_inference(data: Data):
         encoder=encoder,
     )
 
-    _inference = model.predict(data_processed)
+    _inference = model.inference(data_processed)
     return {"result": apply_label(_inference)}

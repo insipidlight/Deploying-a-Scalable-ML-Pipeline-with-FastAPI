@@ -84,9 +84,9 @@ def test_2_performance_on_categorical_slice(test_data, cat_features):
     metrics = performance_on_categorical_slice(
         df, 'species', 'cat', cat_features, 'in_air_or_water', encoder, lb, model
     )
-    print(f"DEBUG: test data metrics: {metrics}")
-
-    assert len(metrics) == 3, f"Expected 3 metrics, got {(metrics)}"
+    
+    expected_metrics = (1.0, 1.0, 1.0)
+    assert metrics == expected_metrics, f"Expected {expected_metrics}, got {metrics}"
 
 
 def test_3_api():
@@ -128,4 +128,4 @@ def test_3_api():
         assert str(response) == "{'result': '>50K'}", f"Expected '>50K', got {str(response)}"
 
     except requests.exceptions.ConnectionError:
-        warnings.warn(UserWarning("API is not running, start it to test"))
+        pytest.skip("API is not running, start it to test")
