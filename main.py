@@ -44,7 +44,10 @@ project_path = Path(
 model_path = os.path.join(project_path, "model", "model.pkl")
 encoder_path = os.path.join(project_path, "model", "encoder.pkl")
 
+print(f"loading encoder: {os.path.abspath(encoder_path)}")
 encoder = load_model(encoder_path)
+
+print(f"loading model: {os.path.abspath(model_path)}")
 model = load_model(model_path)
 
 app = FastAPI()
