@@ -17,7 +17,7 @@ from ml.model import (
 project_path = Path(
     os.environ.get(
         "PROJECT_PATH",
-        "~/Documents/WGU/d501_ML-devops/Deploying-a-Scalable-ML-Pipeline-with-FastAPI",
+        "."
     )
 ).expanduser()
 data_path = os.path.join(project_path, "data", "census.csv")
