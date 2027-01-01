@@ -1,6 +1,5 @@
 import pickle
-import numpy as np
-from sklearn.model_selection import RandomizedSearchCV, GridSearchCV, StratifiedKFold
+from sklearn.model_selection import GridSearchCV, StratifiedKFold
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import fbeta_score, precision_score, recall_score
 from ml.data import process_data

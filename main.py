@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel, Field, PydanticDeprecatedSince20
 
 from ml.data import apply_label, process_data
-from ml.model import inference, load_model
+from ml.model import load_model
 
 # because my CLI is filled with dep. warnings for that `..., example=` below
 warnings.filterwarnings("ignore", category=PydanticDeprecatedSince20)

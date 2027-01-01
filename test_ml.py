@@ -1,19 +1,13 @@
 import pandas as pd
 import pytest
 import requests
-import warnings
 from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import MinMaxScaler
 
 from ml.data import process_data
 from ml.model import (
-    compute_model_metrics,
-    inference,
-    load_model,
     performance_on_categorical_slice,
-    save_model,
-    train_model,
 )
 
 
