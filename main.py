@@ -89,5 +89,5 @@ async def post_inference(data: Data):
         encoder=encoder,
     )
 
-    _inference = model.inference(data_processed)
+    _inference = model.predict(data_processed)
     return {"result": apply_label(_inference)}
