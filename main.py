@@ -12,6 +12,7 @@ from ml.model import inference, load_model
 # because my CLI is filled with dep. warnings for that `..., example=` below
 warnings.filterwarnings("ignore", category=PydanticDeprecatedSince20)
 
+
 # DO NOT MODIFY
 class Data(BaseModel):
     age: int = Field(..., example=37)
@@ -36,17 +37,17 @@ class Data(BaseModel):
 project_path = Path(
     os.environ.get(
         "PROJECT_PATH",
-        '~/Documents/WGU/d501_ML-devops/Deploying-a-Scalable-ML-Pipeline-with-FastAPI'
+        "~/Documents/WGU/d501_ML-devops/Deploying-a-Scalable-ML-Pipeline-with-FastAPI",
     )
 ).expanduser()
 model_path = os.path.join(project_path, "model", "model.pkl")
 encoder_path = os.path.join(project_path, "model", "encoder.pkl")
 
 
-path = 'model/encoder.pkl'
+path = "model/encoder.pkl"
 encoder = load_model(encoder_path)
 
-path = 'model/model.pkl'
+path = "model/model.pkl"
 model = load_model(model_path)
 
 app = FastAPI()
@@ -54,13 +55,13 @@ app = FastAPI()
 
 @app.get("/")
 async def get_root():
-    """ welcome message """
+    """welcome message"""
     return "hello!"
 
 
 @app.post("/data/")
 async def post_inference(data: Data):
-    """ model inference on /data/ endpoint """
+    """model inference on /data/ endpoint"""
     # DO NOT MODIFY: turn the Pydantic model into a dict.
     data_dict = data.dict()
     # DO NOT MODIFY: clean up the dict to turn it into a Pandas DataFrame.

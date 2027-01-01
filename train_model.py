@@ -17,10 +17,10 @@ from ml.model import (
 project_path = Path(
     os.environ.get(
         "PROJECT_PATH",
-        '~/Documents/WGU/d501_ML-devops/Deploying-a-Scalable-ML-Pipeline-with-FastAPI'
+        "~/Documents/WGU/d501_ML-devops/Deploying-a-Scalable-ML-Pipeline-with-FastAPI",
     )
 ).expanduser()
-data_path = os.path.join(project_path, 'data', 'census.csv')
+data_path = os.path.join(project_path, "data", "census.csv")
 print(data_path)
 data = pd.read_csv(data_path)
 
@@ -48,10 +48,7 @@ cat_features = [
 # Use the process_data function provided to process the data.
 # do not need to pass encoder and lb as input
 X_train, y_train, encoder, lb = process_data(
-    X=train,
-    categorical_features=cat_features,
-    label="salary",
-    training=True
+    X=train, categorical_features=cat_features, label="salary", training=True
 )
 
 X_valid, y_valid, _, _ = process_data(
@@ -72,7 +69,7 @@ encoder_path = os.path.join(project_path, "model", "encoder.pkl")
 save_model(encoder, encoder_path)
 
 # load the model
-model = load_model(model_path) 
+model = load_model(model_path)
 
 preds = inference(model, X_valid)
 

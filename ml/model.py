@@ -42,7 +42,7 @@ def train_model(X_train, y_train, search_cv=False):
         model = HistGradientBoostingClassifier(
             learning_rate=0.15,
             # max_features=0.5,
-            random_state=0
+            random_state=0,
         )
 
         # search = RandomizedSearchCV(
@@ -58,14 +58,14 @@ def train_model(X_train, y_train, search_cv=False):
         # ).fit(X_train, y_train)
 
         search = GridSearchCV(
-                model,
-                n_jobs=-1,
-                param_grid=param_grid,
-                # verbose=3,
-                scoring='f1',
-                cv=StratifiedKFold(n_splits=10),
-                # return_train_score=True
-            ).fit(X_train, y_train)
+            model,
+            n_jobs=-1,
+            param_grid=param_grid,
+            # verbose=3,
+            scoring="f1",
+            cv=StratifiedKFold(n_splits=10),
+            # return_train_score=True
+        ).fit(X_train, y_train)
 
         print(f"Best CV f1: {search.best_score_:.3f}")
         print(f"Best parameters: {search.best_params_}")
@@ -107,7 +107,7 @@ def compute_model_metrics(y, preds):
 
 
 def inference(model, X):
-    """ Run model inferences and return the predictions.
+    """Run model inferences and return the predictions.
 
     Inputs
     ------
@@ -124,7 +124,7 @@ def inference(model, X):
 
 
 def save_model(model, path):
-    """ Serializes model to a file.
+    """Serializes model to a file.
 
     Inputs
     ------
@@ -133,20 +133,20 @@ def save_model(model, path):
     path : str
         Path to save pickle file.
     """
-    with open(str(path), 'wb') as f:
+    with open(str(path), "wb") as f:
         pickle.dump(model, f)
 
 
 def load_model(path):
-    """ Loads pickle file from `path` and returns it."""
-    with open(path, 'rb') as f:
+    """Loads pickle file from `path` and returns it."""
+    with open(path, "rb") as f:
         return pickle.load(f)
 
 
 def performance_on_categorical_slice(
     data, column_name, slice_value, categorical_features, label, encoder, lb, model
 ):
-    """ Computes the model metrics on a slice of the data specified by a column name and
+    """Computes the model metrics on a slice of the data specified by a column name and
     Processes the data using one hot encoding for the categorical features and a
     label binarizer for the labels. This can be used in either training or
     inference/validation.
